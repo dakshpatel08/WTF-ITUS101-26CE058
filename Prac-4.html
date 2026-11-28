@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopEase Online Store</title>
+    <link rel="stylesheet" href="Prac-4.css">
+</head>
+<body>
+
+    <header>
+        <h1>ShopEase</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button id="themeBtn">Change Theme</button>
+        <button id="cartBtn">Cart (<span id="count">0</span>)</button>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome to ShopEase</h2>
+        <p>Find your favourite products at the best prices.</p>
+    </section>
+
+    <section id="products">
+        <h2>Our Products</h2>
+
+        <div class="product-container">
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+                     alt="Headphones">
+                <h3>Wireless Headphones</h3>
+                <p>Price: ₹1,999</p>
+                <button class="addBtn" data-name="Wireless Headphones">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                     alt="Watch">
+                <h3>Classic Watch</h3>
+                <p>Price: ₹2,499</p>
+                <button class="addBtn" data-name="Classic Watch">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+                     alt="Backpack">
+                <h3>Travel Backpack</h3>
+                <p>Price: ₹1,499</p>
+                <button class="addBtn" data-name="Travel Backpack">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cart-section">
+        <h2>Shopping Cart</h2>
+        <ul id="cartList"></ul>
+        <button id="clearBtn">Clear Cart</button>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <input type="text" id="username" placeholder="Enter your name">
+        <button id="submitBtn">Submit</button>
+        <p id="output"></p>
+    </section>
+
+    <footer>
+        <p>© 2026 ShopEase Online Store</p>
+    </footer>
+
+    <script src="Prac-4.js"></script>
+</body>
+</html>
+
