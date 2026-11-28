@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical 5 - Interactive Forms and Validation Demo</title>
+<style>
+*{box-sizing:border-box;}body{font-family:Arial,Helvetica,sans-serif;background:#f3f6fb;color:#1c2938;margin:0;line-height:1.5;}header{background:#1c3553;color:white;padding:24px 20px;}header .wrap,main,footer{max-width:1120px;margin:auto;}h1{font-size:27px;margin:0 0 6px;}header p{margin:0;color:#d9e5f4;}main{padding:22px 16px 34px;}h2{margin:0 0 10px;font-size:21px;color:#163452;}h3{margin:0 0 12px;font-size:16px;color:#163452;}.card{background:white;border:1px solid #dce4ee;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px #1d355311;}.intro{background:#eaf2fb;border-left:4px solid #23659c;padding:12px 16px;border-radius:6px;margin-bottom:20px;}.small,.help{font-size:13px;color:#526174;}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;}.field{min-width:0;}.field.full{grid-column:1/-1;}label,.legend{font-weight:bold;display:block;margin-bottom:5px;}input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;border:1px solid #aebfd0;border-radius:7px;padding:10px 11px;background:white;font:inherit;color:#152638;}textarea{min-height:76px;resize:vertical;}input:focus,select:focus,textarea:focus{outline:2px solid #71abd9;outline-offset:1px;}fieldset{border:1px solid #bdcbd9;border-radius:8px;padding:10px 12px;margin:0;}fieldset legend{font-weight:bold;padding:0 6px;}.inline-options{display:flex;gap:18px;flex-wrap:wrap;}.inline-options label,.consent label{font-weight:normal;display:inline-flex;align-items:center;gap:6px;margin:0;}.inline-options input,.consent input{width:auto;}.error{display:block;color:#b01d2b;font-size:12px;min-height:17px;margin-top:4px;font-weight:bold;}.invalid input:not([type=radio]):not([type=checkbox]),.invalid select,.invalid textarea,.invalid fieldset{border-color:#b01d2b;}.invalid .consent label{color:#b01d2b;}button{font:inherit;cursor:pointer;border:0;border-radius:7px;padding:10px 15px;background:#205c91;color:white;font-weight:bold;margin:4px 7px 4px 0;}button:hover{background:#174775;}button.secondary{color:#1c3553;background:#e7eef5;}button.secondary:hover{background:#cfdfec;}button.tertiary{background:#e9edf3;color:#24435e;border:1px solid #c7d7e6;}button.tertiary:hover{background:#dce9f3;}.message{padding:10px 12px;border-radius:8px;margin:12px 0 0;background:#eef3f8;border:1px solid #d8e4ef;min-height:42px;}.message.success{background:#eaf7ed;border-color:#8ac99a;color:#215c31;}.message.failure{background:#fff0f0;border-color:#e4a8b0;color:#92212d;}.meter{height:9px;border-radius:9px;background:#dce4ed;overflow:hidden;margin:8px 0 4px;}.meter>div{height:100%;width:0;background:#c6413b;transition:width .18s;}.pw-rules{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:5px;font-size:12px;}.pw-rules span{color:#707a88;}.pw-rules span.ok{color:#23703b;font-weight:bold;}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e8f2fb;color:#235780;font-weight:bold;font-size:12px;margin-bottom:8px;}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1a2738;color:#e5eef7;padding:15px;border-radius:8px;font:13px/1.55 Consolas,'Courier New',monospace;margin:10px 0;}.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}.mini-title{font-weight:bold;margin:8px 0 4px;}.test-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}.test-row button{margin:2px 0;}.lesson-steps{margin:0;padding-left:23px;}.lesson-steps li{margin:6px 0;}.tag{padding:2px 7px;background:#e6eef7;border-radius:4px;font-family:Consolas,monospace;font-size:12px;}.table-wrap{overflow-x:auto;}table{width:100%;border-collapse:collapse;font-size:14px;}th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;}th{background:#eff5fb;}footer{text-align:center;padding:0 16px 22px;font-size:12px;color:#526174;}@media(max-width:730px){.grid,.code-grid{grid-template-columns:1fr;}.field.full{grid-column:auto;}.card{padding:16px;}h1{font-size:23px;}header{padding:20px 15px;}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Practical 5: Interactive HTML Form Validation</h1><p>First-year students • CityCare Hospital • Live inputs + code explanations</p></div></header>
+<main>
+<section class="card">
+<h2>How to use this interactive demo</h2>
+<ol class="lesson-steps">
+<li>Start with the <strong>Valid</strong> sample and observe the completed form.</li>
+<li>Try <strong>Invalid</strong> and <strong>Empty</strong> to see validation messages.</li>
+<li>Try the <strong>Boundary</strong> sample: shortest valid name/password and today's appointment.</li>
+<li>Change a single field by typing to observe instant feedback.</li>
+<li>Try the RegEx playground and compare HTML5 validation with JavaScript.</li>
+</ol>
+</section>
+
+
+<section class="card"><h2>Interactive Test Cases</h2>
+<div class="test-row">
+<button type="button" data-sample="valid">1. Valid Sample</button>
+<button type="button" data-sample="invalid" class="secondary">2. Invalid Sample</button>
+<button type="button" data-sample="boundary" class="secondary">3. Boundary Sample</button>
+<button type="button" data-sample="empty" class="secondary">4. Empty Sample</button>
+</div>
+<div class="message" id="testResult" role="status">Select a sample to fill the form and run validation automatically.</div>
+<p class="help">The file input is intentionally excluded from automatic filling because browsers do not allow programs to choose local files on your behalf.</p>
+</section>
+<section class="card"><h2>1. Try the Patient Registration Form</h2><form id="patientForm" novalidate>
+    <div class="grid">
+        <div class="field" data-field="patientName">
+            <label for="patientName">Full Name *</label>
+            <input id="patientName" name="patientName" type="text" placeholder="e.g. Asha Patel" minlength="2" maxlength="50" required autocomplete="name">
+            <small class="error" id="patientNameError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="email">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" placeholder="e.g. asha@example.com" maxlength="100" required autocomplete="email">
+            <small class="error" id="emailError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="mobile">
+            <label for="mobile">Mobile Number (India) *</label>
+            <input id="mobile" name="mobile" type="tel" placeholder="10 digits, starts with 6–9" inputmode="numeric" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel">
+            <small class="error" id="mobileError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="dob">
+            <label for="dob">Date of Birth *</label>
+            <input id="dob" name="dob" type="date" min="1900-01-01" required>
+            <small class="error" id="dobError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="gender">
+            <fieldset><legend>Gender *</legend>
+                <div class="inline-options">
+                    <label><input type="radio" name="gender" value="Female" required> Female</label>
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            </fieldset>
+            <small class="error" id="genderError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="department">
+            <label for="department">Department *</label>
+            <select id="department" name="department" required>
+                <option value="">-- Select Department --</option>
+                <option>General Medicine</option><option>Dermatology</option>
+                <option>Orthopaedics</option><option>Pediatrics</option>
+            </select>
+            <small class="error" id="departmentError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="appointmentDate">
+            <label for="appointmentDate">Appointment Date *</label>
+            <input id="appointmentDate" name="appointmentDate" type="date" required>
+            <small class="error" id="appointmentDateError" aria-live="polite"></small>
+        </div>
+        <div class="field">
+            <label for="bloodGroup">Blood Group (optional)</label>
+            <select id="bloodGroup" name="bloodGroup"><option value="">-- Select --</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+        </div>
+        <div class="field full">
+            <label for="symptoms">Symptoms / Notes (optional)</label>
+            <textarea id="symptoms" name="symptoms" placeholder="Briefly describe the reason for appointment" maxlength="200"></textarea>
+            <small class="help">Maximum 200 characters. Do not enter real patient information in this classroom demo.</small>
+        </div>
+        <div class="field" data-field="password">
+            <label for="password">Create Password *</label>
+            <input id="password" name="password" type="password" placeholder="Minimum 8 characters" minlength="8" maxlength="30" required autocomplete="new-password">
+            <div class="meter"><div id="strengthFill"></div></div>
+            <small id="strengthText" class="help">Password strength: Not entered</small>
+            <div class="pw-rules" id="passwordRules"><span id="ruleLength">8–30 characters</span><span id="ruleLower">lowercase</span><span id="ruleUpper">UPPERCASE</span><span id="ruleDigit">number</span><span id="ruleSpecial">symbol</span></div>
+            <small class="error" id="passwordError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="confirmPassword">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Enter password again" required autocomplete="new-password">
+            <small class="error" id="confirmPasswordError" aria-live="polite"></small>
+        </div>
+        <div class="field full" data-field="document">
+            <label for="document">Medical Document (optional)</label>
+            <input id="document" name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+            <small class="help">PDF, JPG or PNG only; maximum 2 MB. File is never uploaded in this demo.</small>
+            <small class="error" id="documentError" aria-live="polite"></small>
+        </div>
+        <div class="field full" data-field="consent">
+            <div class="consent"><label><input id="consent" name="consent" type="checkbox" required> I confirm that the entered information is correct. *</label></div>
+            <small class="error" id="consentError" aria-live="polite"></small>
+        </div>
+    </div>
+    <p class="help">* Required fields. The form uses <span class="tag">novalidate</span> so students can observe custom JavaScript error messages instead of browser pop-ups.</p>
+    <button type="submit">Validate &amp; Submit Demo Registration</button>
+    <button type="reset" class="secondary">Clear Form</button>
+    <div id="formResult" class="message" role="status" aria-live="polite">Fill the form and select “Validate &amp; Submit Demo Registration”.</div>
+    <p class="small">Educational simulation only: no server, database, real patient account or file upload is used. Server-side validation is still essential in a real system.</p>
+</form></section>
+
+<section class="card"><h2>RegEx Playground</h2>
+<p>Enter any value and run the pattern test. Try: <span class="tag">9876543210</span> and <span class="tag">12345</span>.</p>
+<div class="grid">
+  <div><label for="regexType">Select rule</label><select id="regexType"><option value="mobile">Mobile number</option><option value="name">Full name</option><option value="email">Email</option><option value="password">Password</option></select></div>
+  <div><label for="regexInput">Your test value</label><input type="text" id="regexInput" placeholder="Type a value to check"></div>
+</div>
+<button type="button" id="testRegex">Test RegEx</button>
+<div id="regexResult" class="message" aria-live="polite">The expression and result will appear here.</div>
+</section>
+<section class="card"><h2>HTML5 vs JavaScript Validation</h2><p>HTML5 checks input attributes like <span class="tag">required</span>, <span class="tag">type="email"</span> and <span class="tag">pattern</span>. JavaScript additionally checks custom logic such as matching passwords and the allowed appointment-date range.</p>
+<button type="button" id="checkNative">Compare Both Validation Methods</button>
+<div id="nativeResult" class="message" aria-live="polite">Load a sample and click to compare.</div>
+</section>
+<section class="card"><h2>Rule Summary &amp; Manual Tests</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>Accepted in this practical</th><th>Invalid example</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>2–50 English letters and selected punctuation</td><td>Asha123</td></tr>
+<tr><td>Email</td><td>e.g. asha@example.com</td><td>asha-example.com</td></tr>
+<tr><td>Mobile</td><td>10 digits, begins 6–9</td><td>12345</td></tr>
+<tr><td>DOB</td><td>1900-01-01 through today</td><td>Tomorrow</td></tr>
+<tr><td>Appointment</td><td>Today through 90 days later</td><td>Yesterday</td></tr>
+<tr><td>Password</td><td>8–30; upper/lower/number/symbol; no spaces</td><td>abc123</td></tr>
+<tr><td>Confirm</td><td>Same as password</td><td>Different password</td></tr>
+<tr><td>File</td><td>Optional; PDF/JPG/PNG; up to 2 MB</td><td>File larger than 2 MB</td></tr>
+</tbody></table></div>
+<p class="small">The simplified name rule is for classroom illustration and does not support all real-world languages/names. Client-side checks alone never secure a production registration service.</p>
+</section>
+<h2 style="margin:24px 2px 16px">Code Walkthrough: Read and Experiment</h2>
+<section class="card"><span class="pill">Learn the concept</span><h2>1. HTML5 Form Attributes</h2><p>The browser knows which controls are required, their types and allowed lengths. JavaScript adds customized feedback.</p><pre><code>&lt;input type=&quot;email&quot; required maxlength=&quot;100&quot;&gt;
+&lt;input type=&quot;tel&quot; pattern=&quot;[6-9][0-9]{9}&quot; required&gt;
+&lt;input type=&quot;date&quot; min=&quot;1900-01-01&quot;&gt;</code></pre></section>
+<section class="card"><span class="pill">Learn the concept</span><h2>2. RegEx: Name, Email &amp; Mobile</h2><p>Regular expressions check whether the text follows a pattern. In this exercise, a valid Indian mobile number contains 10 digits and starts with 6–9.</p><pre><code>const mobilePattern = /^[6-9][0-9]{9}$/;
+let valid = mobilePattern.test(&quot;9876543210&quot;); // true</code></pre></section>
+<section class="card"><span class="pill">Learn the concept</span><h2>3. Password &amp; Confirmation</h2><p>A strong password for this exercise needs 8–30 characters, uppercase, lowercase, a number, a symbol and no spaces. Confirmation must match exactly.</p><pre><code>if(!passwordPattern.test(password)){ /* show error */ }
+if(password !== confirmPassword){ /* show error */ }</code></pre></section>
+<section class="card"><span class="pill">Learn the concept</span><h2>4. Error Messages</h2><p>When input fails a rule, show the corresponding reason near that field without reloading the page.</p><pre><code>document.getElementById(&quot;emailError&quot;).textContent =
+    &quot;Please enter a valid email address.&quot;;</code></pre></section>
+<section class="card"><span class="pill">Learn the concept</span><h2>5. Stop Invalid Submissions</h2><p>The submit event is intercepted. In this offline demo nothing is sent; only valid information produces a success message.</p><pre><code>form.addEventListener(&quot;submit&quot;, function(event){
+    event.preventDefault();
+    if(!validateAll()){ return; }
+    // Show a demo success message only.
+});</code></pre></section>
+<section class="card"><span class="pill">Learn the concept</span><h2>6. Safe Handling &amp; Tests</h2><p>Trim name/email/mobile values, reject invalid characters using checks, and use textContent for user-provided output. Test valid, invalid, empty and boundary values.</p><pre><code>name.value = name.value.trim().replace(/\s+/g, &quot; &quot;);
+result.textContent = &quot;Validation complete&quot;;</code></pre></section>
+</main>
+<footer>Practical 5 • ITUS102 • Offline HTML + JavaScript teaching demo • No real submission</footer>
+<script>
+// ITUS102 - Practical 5: HTML Forms, JavaScript Validation and RegEx
+// Beginner version: keep simple statements on one line.
+
+const form = document.getElementById("patientForm");
+const fieldIds = ["patientName", "email", "mobile", "dob", "gender", "department", "appointmentDate", "password", "confirmPassword", "document", "consent"];
+const namePattern = /^[A-Za-z][A-Za-z .'-]{1,49}$/;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+const mobilePattern = /^[6-9][0-9]{9}$/;
+const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])[^\s]{8,30}$/;
+
+// Return the date in YYYY-MM-DD format using LOCAL time (not UTC).
+function dateOffset(days){
+    let date = new Date();
+    date.setDate(date.getDate() + days);
+    let year = date.getFullYear();
+    let month = String(date.getMonth() + 1).padStart(2, "0");
+    let day = String(date.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
+}
+
+// HTML5 minimum and maximum dates are set when the page opens.
+document.getElementById("dob").max = dateOffset(0);
+document.getElementById("appointmentDate").min = dateOffset(0);
+document.getElementById("appointmentDate").max = dateOffset(90);
+
+// Display an error near a particular field.
+function showError(id, message){
+    document.getElementById(id + "Error").textContent = message;
+    document.querySelector('[data-field="' + id + '"]').classList.toggle("invalid", message !== "");
+    let input = document.getElementById(id);
+    if(id === "gender"){
+        let genderField = document.querySelector('[data-field="gender"]');
+        genderField.querySelector("fieldset").setAttribute("aria-invalid", message !== "" ? "true" : "false");
+        genderField.querySelectorAll('input[name="gender"]').forEach(function(radio){ radio.setAttribute("aria-invalid", message !== "" ? "true" : "false"); });
+    }else if(input){
+        input.setAttribute("aria-invalid", message !== "" ? "true" : "false");
+    }
+}
+
+// Password strength checks: all five must be satisfied.
+function passwordChecks(value){
+    return {
+        length: value.length >= 8 && value.length <= 30,
+        lower: /[a-z]/.test(value),
+        upper: /[A-Z]/.test(value),
+        digit: /[0-9]/.test(value),
+        special: /[^A-Za-z0-9\s]/.test(value)
+    };
+}
+
+function updatePasswordStrength(){
+    let value = document.getElementById("password").value;
+    let checks = passwordChecks(value);
+    let names = ["length", "lower", "upper", "digit", "special"];
+    let count = names.filter(function(key){ return checks[key]; }).length;
+
+    names.forEach(function(key){ document.getElementById("rule" + key.charAt(0).toUpperCase() + key.slice(1)).classList.toggle("ok", checks[key]); });
+    document.getElementById("strengthFill").style.width = (value ? count * 20 : 0) + "%";
+    document.getElementById("strengthFill").style.background = count === 5 ? "#2b8a43" : count >= 3 ? "#e0a02b" : "#cb4242";
+    document.getElementById("strengthText").textContent = "Password strength: " + (!value ? "Not entered" : count === 5 && !/\s/.test(value) ? "Strong (all rules passed)" : count >= 3 ? "Medium - more rules needed" : "Weak");
+}
+
+// Validate ONE field. Empty string means no error.
+function validateField(id){
+    let input = document.getElementById(id);
+    let value = input ? input.value.trim() : "";
+    let message = "";
+
+    switch(id){
+        case "patientName":
+            if(!value){ message = "Please enter the patient's full name."; }
+            else if(!namePattern.test(value)){ message = "Use 2–50 letters; spaces, dot, apostrophe and hyphen are allowed."; }
+            break;
+        case "email":
+            if(!value){ message = "Please enter an email address."; }
+            else if(!emailPattern.test(value)){ message = "Enter a valid email, e.g. asha@example.com."; }
+            break;
+        case "mobile":
+            if(!value){ message = "Please enter a mobile number."; }
+            else if(!mobilePattern.test(value)){ message = "Enter exactly 10 digits, starting with 6, 7, 8 or 9."; }
+            break;
+        case "dob":
+            if(!value){ message = "Please select a date of birth."; }
+            else if(value < "1900-01-01" || value > dateOffset(0)){ message = "Date of birth must be between 1900 and today."; }
+            break;
+        case "gender":
+            if(!document.querySelector('input[name="gender"]:checked')){ message = "Please select a gender."; }
+            break;
+        case "department":
+            if(!value){ message = "Please select a department."; }
+            break;
+        case "appointmentDate":
+            if(!value){ message = "Please select an appointment date."; }
+            else if(value < dateOffset(0) || value > dateOffset(90)){ message = "Choose a date between today and the next 90 days."; }
+            break;
+        case "password":
+            if(!input.value){ message = "Please create a password."; }
+            else if(!passwordPattern.test(input.value)){ message = "Need 8–30 characters with uppercase, lowercase, number, symbol and no spaces."; }
+            break;
+        case "confirmPassword":
+            if(!input.value){ message = "Please confirm your password."; }
+            else if(input.value !== document.getElementById("password").value){ message = "Both passwords must match."; }
+            break;
+        case "document":
+            if(input.files.length > 0){
+                let file = input.files[0];
+                let allowedExtension = /\.(pdf|jpg|jpeg|png)$/i.test(file.name);
+                let allowedType = !file.type || ["application/pdf", "image/jpeg", "image/png"].includes(file.type);
+                if(!allowedExtension || !allowedType){ message = "Select only a PDF, JPG or PNG document."; }
+                else if(file.size > 2 * 1024 * 1024){ message = "The document must be 2 MB or smaller."; }
+            }
+            break;
+        case "consent":
+            if(!input.checked){ message = "Please confirm the information is correct."; }
+            break;
+    }
+
+    showError(id, message);
+    return message === "";
+}
+
+// Validate all mandatory fields, including the optional file if provided.
+function validateAll(){
+    let valid = true;
+    fieldIds.forEach(function(id){ if(!validateField(id)){ valid = false; } });
+    return valid;
+}
+
+// Normalize only appropriate TEXT fields. Do not change a password automatically.
+function cleanInputs(){
+    let name = document.getElementById("patientName");
+    let email = document.getElementById("email");
+    let mobile = document.getElementById("mobile");
+    name.value = name.value.trim().replace(/\s+/g, " ");
+    email.value = email.value.trim();
+    mobile.value = mobile.value.trim();
+}
+
+function setFormMessage(text, kind){
+    let box = document.getElementById("formResult");
+    box.className = "message" + (kind ? " " + kind : "");
+    box.textContent = text; // textContent is safer than innerHTML for user data.
+}
+
+function clearErrors(){
+    fieldIds.forEach(function(id){ showError(id, ""); });
+    setFormMessage("Fill the form and select “Validate & Submit Demo Registration”.", "");
+}
+
+// Live feedback when the student types, changes a choice, or picks a file.
+fieldIds.forEach(function(id){
+    if(id === "gender"){
+        document.querySelectorAll('input[name="gender"]').forEach(function(radio){ radio.addEventListener("change", function(){ validateField("gender"); }); });
+    }else{
+        let field = document.getElementById(id);
+        field.addEventListener("input", function(){ validateField(id); });
+        field.addEventListener("change", function(){ validateField(id); });
+    }
+});
+
+document.getElementById("password").addEventListener("input", function(){
+    updatePasswordStrength();
+    // Recheck confirmation only after the user has entered a confirmation value.
+    if(document.getElementById("confirmPassword").value){ validateField("confirmPassword"); }
+});
+
+// Submit: always stay on this educational page. Report success only if valid.
+form.addEventListener("submit", function(event){
+    event.preventDefault();
+    cleanInputs();
+    if(!validateAll()){
+        setFormMessage("Registration NOT accepted. Correct the highlighted errors and try again.", "failure");
+        return;
+    }
+
+    let name = document.getElementById("patientName").value;
+    let department = document.getElementById("department").value;
+    let date = document.getElementById("appointmentDate").value;
+    setFormMessage("VALID DEMO REGISTRATION ✓ | Name: " + name + " | Department: " + department + " | Appointment: " + date + " | No information was sent or saved.", "success");
+});
+
+form.addEventListener("reset", function(){
+    if(form.dataset.loadingSample === "yes"){ return; }
+    setTimeout(function(){ clearErrors(); updatePasswordStrength(); }, 0);
+});
+updatePasswordStrength();
+
+// Interactive teaching demo helpers: these execute only when sample buttons exist.
+function fillSample(type){
+    form.dataset.loadingSample = "yes";
+    form.reset();
+    delete form.dataset.loadingSample;
+    clearErrors();
+
+    if(type !== "empty"){
+        document.getElementById("patientName").value = type === "invalid" ? "Asha123" : type === "boundary" ? "Al" : "Asha Patel";
+        document.getElementById("email").value = type === "invalid" ? "not-an-email" : type === "boundary" ? "a@b.co" : "asha@example.com";
+        document.getElementById("mobile").value = type === "invalid" ? "12345" : type === "boundary" ? "6000000000" : "9876543210";
+        document.getElementById("dob").value = type === "invalid" ? dateOffset(10) : type === "boundary" ? dateOffset(0) : "2002-03-18";
+        document.getElementById("appointmentDate").value = type === "invalid" ? dateOffset(-1) : type === "boundary" ? dateOffset(0) : dateOffset(7);
+        document.getElementById("department").value = type === "invalid" ? "" : "General Medicine";
+        document.getElementById("password").value = type === "invalid" ? "abc" : type === "boundary" ? "Aa1@aaaa" : "Demo@1234";
+        document.getElementById("confirmPassword").value = type === "invalid" ? "wrong" : document.getElementById("password").value;
+        document.getElementById("consent").checked = type !== "invalid";
+        if(type !== "invalid"){ document.querySelector('input[name="gender"][value="Female"]').checked = true; }
+    }
+
+    updatePasswordStrength();
+    let isValid = validateAll();
+    let expected = type === "valid" || type === "boundary";
+    let names = {valid:"Valid input", invalid:"Invalid input", boundary:"Boundary input", empty:"Empty input"};
+    let testBox = document.getElementById("testResult");
+    if(testBox){ testBox.className = "message " + (isValid === expected ? "success" : "failure"); testBox.textContent = names[type] + " — Expected: " + (expected ? "PASS" : "FAIL") + " | Actual: " + (isValid ? "PASS" : "FAIL") + " | " + (isValid === expected ? "Correct result." : "Unexpected result."); }
+}
+
+document.querySelectorAll("[data-sample]").forEach(function(button){ button.addEventListener("click", function(){ fillSample(this.dataset.sample); }); });
+
+// Compare HTML5 built-in validity against the custom JavaScript checks.
+const nativeButton = document.getElementById("checkNative");
+if(nativeButton){
+    nativeButton.addEventListener("click", function(){
+        let nativeValid = form.checkValidity();
+        let customValid = validateAll();
+        document.getElementById("nativeResult").textContent = "HTML5 checkValidity(): " + (nativeValid ? "PASS" : "FAIL") + " | JavaScript RegEx validation: " + (customValid ? "PASS" : "FAIL") + ". The two sets of rules can differ.";
+    });
+}
+
+// Mini RegEx playground: type a value and test one of our four regular expressions.
+const regexButton = document.getElementById("testRegex");
+if(regexButton){
+    regexButton.addEventListener("click", function(){
+        let type = document.getElementById("regexType").value;
+        let value = document.getElementById("regexInput").value;
+        let patterns = {name:namePattern, email:emailPattern, mobile:mobilePattern, password:passwordPattern};
+        let pattern = patterns[type];
+        let passed = pattern.test(value);
+        document.getElementById("regexResult").textContent = "Expression: " + pattern + " | Test result: " + (passed ? "PASS ✓" : "FAIL ✗");
+    });
+}
+
+</script>
+</body>
+</html>

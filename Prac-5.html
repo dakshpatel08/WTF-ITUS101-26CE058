@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical 5 - CityCare Patient Registration</title>
+<style>
+*{box-sizing:border-box;}body{font-family:Arial,Helvetica,sans-serif;background:#f3f6fb;color:#1c2938;margin:0;line-height:1.5;}header{background:#1c3553;color:white;padding:24px 20px;}header .wrap,main,footer{max-width:1120px;margin:auto;}h1{font-size:27px;margin:0 0 6px;}header p{margin:0;color:#d9e5f4;}main{padding:22px 16px 34px;}h2{margin:0 0 10px;font-size:21px;color:#163452;}h3{margin:0 0 12px;font-size:16px;color:#163452;}.card{background:white;border:1px solid #dce4ee;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px #1d355311;}.intro{background:#eaf2fb;border-left:4px solid #23659c;padding:12px 16px;border-radius:6px;margin-bottom:20px;}.small,.help{font-size:13px;color:#526174;}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;}.field{min-width:0;}.field.full{grid-column:1/-1;}label,.legend{font-weight:bold;display:block;margin-bottom:5px;}input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;border:1px solid #aebfd0;border-radius:7px;padding:10px 11px;background:white;font:inherit;color:#152638;}textarea{min-height:76px;resize:vertical;}input:focus,select:focus,textarea:focus{outline:2px solid #71abd9;outline-offset:1px;}fieldset{border:1px solid #bdcbd9;border-radius:8px;padding:10px 12px;margin:0;}fieldset legend{font-weight:bold;padding:0 6px;}.inline-options{display:flex;gap:18px;flex-wrap:wrap;}.inline-options label,.consent label{font-weight:normal;display:inline-flex;align-items:center;gap:6px;margin:0;}.inline-options input,.consent input{width:auto;}.error{display:block;color:#b01d2b;font-size:12px;min-height:17px;margin-top:4px;font-weight:bold;}.invalid input:not([type=radio]):not([type=checkbox]),.invalid select,.invalid textarea,.invalid fieldset{border-color:#b01d2b;}.invalid .consent label{color:#b01d2b;}button{font:inherit;cursor:pointer;border:0;border-radius:7px;padding:10px 15px;background:#205c91;color:white;font-weight:bold;margin:4px 7px 4px 0;}button:hover{background:#174775;}button.secondary{color:#1c3553;background:#e7eef5;}button.secondary:hover{background:#cfdfec;}button.tertiary{background:#e9edf3;color:#24435e;border:1px solid #c7d7e6;}button.tertiary:hover{background:#dce9f3;}.message{padding:10px 12px;border-radius:8px;margin:12px 0 0;background:#eef3f8;border:1px solid #d8e4ef;min-height:42px;}.message.success{background:#eaf7ed;border-color:#8ac99a;color:#215c31;}.message.failure{background:#fff0f0;border-color:#e4a8b0;color:#92212d;}.meter{height:9px;border-radius:9px;background:#dce4ed;overflow:hidden;margin:8px 0 4px;}.meter>div{height:100%;width:0;background:#c6413b;transition:width .18s;}.pw-rules{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:5px;font-size:12px;}.pw-rules span{color:#707a88;}.pw-rules span.ok{color:#23703b;font-weight:bold;}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e8f2fb;color:#235780;font-weight:bold;font-size:12px;margin-bottom:8px;}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1a2738;color:#e5eef7;padding:15px;border-radius:8px;font:13px/1.55 Consolas,'Courier New',monospace;margin:10px 0;}.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}.mini-title{font-weight:bold;margin:8px 0 4px;}.test-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}.test-row button{margin:2px 0;}.lesson-steps{margin:0;padding-left:23px;}.lesson-steps li{margin:6px 0;}.tag{padding:2px 7px;background:#e6eef7;border-radius:4px;font-family:Consolas,monospace;font-size:12px;}.table-wrap{overflow-x:auto;}table{width:100%;border-collapse:collapse;font-size:14px;}th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;}th{background:#eff5fb;}footer{text-align:center;padding:0 16px 22px;font-size:12px;color:#526174;}@media(max-width:730px){.grid,.code-grid{grid-template-columns:1fr;}.field.full{grid-column:auto;}.card{padding:16px;}h1{font-size:23px;}header{padding:20px 15px;}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Practical 5: HTML Forms &amp; Client-Side Validation</h1><p>CityCare Hospital • ITUS102 Web Technology Framework</p></div></header>
+<main>
+<div class="intro"><strong>Student task:</strong> Enter details, observe live messages, try invalid inputs, and submit only after all rules pass. This demo works directly in your browser.</div>
+<section class="card"><h2>Patient Registration Form</h2><form id="patientForm" novalidate>
+    <div class="grid">
+        <div class="field" data-field="patientName">
+            <label for="patientName">Full Name *</label>
+            <input id="patientName" name="patientName" type="text" placeholder="e.g. Asha Patel" minlength="2" maxlength="50" required autocomplete="name">
+            <small class="error" id="patientNameError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="email">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" placeholder="e.g. asha@example.com" maxlength="100" required autocomplete="email">
+            <small class="error" id="emailError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="mobile">
+            <label for="mobile">Mobile Number (India) *</label>
+            <input id="mobile" name="mobile" type="tel" placeholder="10 digits, starts with 6–9" inputmode="numeric" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel">
+            <small class="error" id="mobileError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="dob">
+            <label for="dob">Date of Birth *</label>
+            <input id="dob" name="dob" type="date" min="1900-01-01" required>
+            <small class="error" id="dobError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="gender">
+            <fieldset><legend>Gender *</legend>
+                <div class="inline-options">
+                    <label><input type="radio" name="gender" value="Female" required> Female</label>
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            </fieldset>
+            <small class="error" id="genderError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="department">
+            <label for="department">Department *</label>
+            <select id="department" name="department" required>
+                <option value="">-- Select Department --</option>
+                <option>General Medicine</option><option>Dermatology</option>
+                <option>Orthopaedics</option><option>Pediatrics</option>
+            </select>
+            <small class="error" id="departmentError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="appointmentDate">
+            <label for="appointmentDate">Appointment Date *</label>
+            <input id="appointmentDate" name="appointmentDate" type="date" required>
+            <small class="error" id="appointmentDateError" aria-live="polite"></small>
+        </div>
+        <div class="field">
+            <label for="bloodGroup">Blood Group (optional)</label>
+            <select id="bloodGroup" name="bloodGroup"><option value="">-- Select --</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+        </div>
+        <div class="field full">
+            <label for="symptoms">Symptoms / Notes (optional)</label>
+            <textarea id="symptoms" name="symptoms" placeholder="Briefly describe the reason for appointment" maxlength="200"></textarea>
+            <small class="help">Maximum 200 characters. Do not enter real patient information in this classroom demo.</small>
+        </div>
+        <div class="field" data-field="password">
+            <label for="password">Create Password *</label>
+            <input id="password" name="password" type="password" placeholder="Minimum 8 characters" minlength="8" maxlength="30" required autocomplete="new-password">
+            <div class="meter"><div id="strengthFill"></div></div>
+            <small id="strengthText" class="help">Password strength: Not entered</small>
+            <div class="pw-rules" id="passwordRules"><span id="ruleLength">8–30 characters</span><span id="ruleLower">lowercase</span><span id="ruleUpper">UPPERCASE</span><span id="ruleDigit">number</span><span id="ruleSpecial">symbol</span></div>
+            <small class="error" id="passwordError" aria-live="polite"></small>
+        </div>
+        <div class="field" data-field="confirmPassword">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Enter password again" required autocomplete="new-password">
+            <small class="error" id="confirmPasswordError" aria-live="polite"></small>
+        </div>
+        <div class="field full" data-field="document">
+            <label for="document">Medical Document (optional)</label>
+            <input id="document" name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+            <small class="help">PDF, JPG or PNG only; maximum 2 MB. File is never uploaded in this demo.</small>
+            <small class="error" id="documentError" aria-live="polite"></small>
+        </div>
+        <div class="field full" data-field="consent">
+            <div class="consent"><label><input id="consent" name="consent" type="checkbox" required> I confirm that the entered information is correct. *</label></div>
+            <small class="error" id="consentError" aria-live="polite"></small>
+        </div>
+    </div>
+    <p class="help">* Required fields. The form uses <span class="tag">novalidate</span> so students can observe custom JavaScript error messages instead of browser pop-ups.</p>
+    <button type="submit">Validate &amp; Submit Demo Registration</button>
+    <button type="reset" class="secondary">Clear Form</button>
+    <div id="formResult" class="message" role="status" aria-live="polite">Fill the form and select “Validate &amp; Submit Demo Registration”.</div>
+    <p class="small">Educational simulation only: no server, database, real patient account or file upload is used. Server-side validation is still essential in a real system.</p>
+</form></section>
+<section class="card"><h2>Concepts covered</h2><p>HTML5 fields and attributes (<code>required</code>, <code>placeholder</code>, <code>min</code>, <code>max</code>, <code>maxlength</code>), regular expressions, input trimming, error messages, password confirmation and strength checking, and JavaScript submit event handling.</p><p class="small">Open <code>practical5.js</code> in VS Code to study the JavaScript step by step.</p></section>
+</main>
+<footer>Educational patient registration simulation. No backend or data storage.</footer>
+<script src="practical5.js"></script>
+</body>
+</html>
